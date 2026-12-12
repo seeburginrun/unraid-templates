@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>stevefax</Name>
+  <Repository>ghcr.io/seeburginrun/stevefax:latest</Repository>
+  <Registry>https://github.com/seeburginrun/stevefax/pkgs/container/stevefax</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/seeburginrun/stevefax</Support>
+  <Project>https://github.com/seeburginrun/stevefax</Project>
+  <Overview>Teletext-style pages from your RSS feeds: page numbers, Fastext keys, a ticking clock. Add feeds on its /settings page. No sign-in: LAN only.</Overview>
+  <Category>Tools: Other:</Category>
+  <WebUI>http://[IP]:[PORT:8750]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/seeburginrun/unraid-templates/main/stevefax.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/seeburginrun/stevefax/main/src/stevefax/static/icon.png</Icon>
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Config Name="Web port" Target="8750" Default="8750" Mode="tcp" Description="The pages and the /settings page (LAN only; never forward it to the internet)" Type="Port" Display="always" Required="true" Mask="false">8750</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/stevefax" Mode="rw" Description="feeds.json (your feeds), settings.json (your settings) and the caches" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/stevefax</Config>
+</Container>
