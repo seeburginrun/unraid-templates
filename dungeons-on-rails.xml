@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Unraid container template for DoR.
+     Install: copy to /boot/config/plugins/dockerMan/templates-user/my-dungeons-on-rails.xml, then
+     Docker > Add Container > Template: dungeons-on-rails. -->
+<Container version="2">
+  <Name>dungeons-on-rails</Name>
+  <Repository>ghcr.io/seeburginrun/dungeons-on-rails:latest</Repository>
+  <Registry>https://github.com/seeburginrun/dungeons-on-rails/pkgs/container/dungeons-on-rails</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/seeburginrun/dungeons-on-rails/issues</Support>
+  <Project>https://github.com/seeburginrun/dungeons-on-rails</Project>
+  <Overview>A family table for fantasy roleplaying games. 5E compatible. The Game Master runs maps, fog, monsters and rolls from a computer. Kids get hero sheets, the map and dice on their tablets and phones, and can use real dice. Keep it on your LAN.</Overview>
+  <Category>GameServers: Other:</Category>
+  <Beta>true</Beta>
+  <WebUI>http://[IP]:[PORT:8770]/gm</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/seeburginrun/unraid-templates/main/dungeons-on-rails.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/seeburginrun/dungeons-on-rails/main/public/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/seeburginrun/dungeons-on-rails/main/docs/pictures/dm.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/seeburginrun/dungeons-on-rails/main/docs/pictures/table.webp</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/seeburginrun/dungeons-on-rails/main/docs/pictures/turn.webp</Screenshot>
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+  <Config Name="Web port" Target="8770" Default="8770" Mode="tcp" Description="Both screens (LAN only; never forward it to the internet)" Type="Port" Display="always" Required="true" Mask="false">8770</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/dungeons-on-rails" Mode="rw" Description="Heroes, maps and pictures" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/dungeons-on-rails</Config>
+  <Config Name="Game Master PIN" Target="DOR_PIN" Default="" Mode="" Description="Opens the Game Master screen. 4 to 64 characters. Change it here and press Apply to set a new one. Leave it empty to choose one on the screen instead." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+</Container>
