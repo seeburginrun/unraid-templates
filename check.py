@@ -12,6 +12,7 @@ HERE = Path(__file__).parent
 OWN_COPY = {  # template -> the copy its app keeps
     "stevefax.xml": "https://raw.githubusercontent.com/seeburginrun/stevefax/main/deploy/stevefax.xml",
     "marklaniscan.xml": "https://raw.githubusercontent.com/seeburginrun/markLaniscan/main/deploy/marklaniscan.xml",
+    "dungeons-on-rails.xml": "https://raw.githubusercontent.com/seeburginrun/dungeons-on-rails/main/deploy/dungeons-on-rails.xml",
 }
 NEEDED = ("Name", "Repository", "Registry", "Support", "Project", "Overview", "Category", "TemplateURL", "Icon")
 
@@ -54,8 +55,9 @@ def problems(file):
     for tag in ("Icon", "Screenshot"):
         for e in root.iter(tag):
             try:
-                if not get(e.text.strip()).startswith(b"\x89PNG"):
-                    yield f"has a {tag} that isn't a PNG: {e.text}"
+                picture = get(e.text.strip())
+                if not (picture.startswith(b"\x89PNG") or tag == "Screenshot" and picture[8:12] == b"WEBP"):
+                    yield f"has a {tag} in the wrong format: {e.text}"
             except (urllib.error.URLError, ValueError, AttributeError) as error:
                 yield f"has a {tag} that doesn't load: {e.text} ({error})"
     image, _, default = (root.findtext("Repository") or "").partition(":")
