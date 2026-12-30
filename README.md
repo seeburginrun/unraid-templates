@@ -9,12 +9,28 @@ Unraid Docker templates for Community Applications.
 
 Report problems with an app in its own repository.
 
+## Pick a version
+
+When you install an app, Community Applications asks which version you want:
+
+- **Default** follows `latest`, so Unraid offers you each new release.
+- A **version number** stays on that release. To move to a newer one, edit the container and change the
+  tag in **Repository**.
+
+## Change a template
+
+Each app keeps its own copy of its template in its `deploy` folder. Change that copy first, then copy
+it here.
+
+GitHub checks each change, and checks again once a week:
+
+- the XML is valid and has the fields Community Applications needs
+- the template says the same as the app's own copy
+- the icon and screenshots load, and each version it offers has an image
+
+To run the check yourself: `python check.py`. It needs Python 3.9 or later and nothing else.
+
 ## Roadmap
 
-- [ ] An automatic check on every change: the XML is valid, and each template matches the copy in its
-  app's repository
-- [ ] Screenshots in each app's Community Applications listing
-- [ ] A choice of image version when you install, so you can stay on one release
-
-Each app's README has its own roadmap: [stevefax](https://github.com/seeburginrun/stevefax#roadmap)
+Nothing is waiting. Each app's README has its own roadmap: [stevefax](https://github.com/seeburginrun/stevefax#roadmap)
 and [markLaniscan](https://github.com/seeburginrun/markLaniscan#roadmap).
